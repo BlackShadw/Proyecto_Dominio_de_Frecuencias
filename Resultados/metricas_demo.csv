@@ -1,0 +1,4 @@
+sigma_gaussiano_pixeles,2.4
+regularizacion_K,0.012
+PSNR_borrosa_dB,17.727
+PSNR_restaurada_dB,20.071

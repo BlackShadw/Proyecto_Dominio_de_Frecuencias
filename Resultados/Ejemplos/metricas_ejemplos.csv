@@ -1,0 +1,4 @@
+﻿ejemplo,sigma_px,K,PSNR_entrada_dB,PSNR_restaurada_dB,mejora_dB
+ciudad_detalle,2.6,0.012,21.610,23.717,+2.107
+textura_fina,2.8,0.0001,15.921,18.525,+2.604
+documento_grafica,2.6,0.001,19.846,22.370,+2.523

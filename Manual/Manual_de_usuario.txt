@@ -1,0 +1,28 @@
+PROGRAMA DE RESTAURACIÓN DE IMÁGENES CON FFT
+
+La aplicación se enfoca en filtrar y comparar imágenes borrosas. Incluye tres ejemplos con referencia nítida para observar y medir el resultado.
+
+EJEMPLOS INCLUIDOS
+• Ciudad: edificios, ventanas y bordes. Valores iniciales σ = 2.6 y K = 0.012.
+• Textura fina: tablero, círculos, líneas y detalles pequeños. Valores iniciales σ = 2.8 y K = 0.0001.
+• Documento y gráfica: líneas de texto y formas. Valores iniciales σ = 2.6 y K = 0.001.
+Las versiones borrosas y nítidas están en Datos/Ejemplos. El programa muestra PSNR antes y después al seleccionar un ejemplo. Las salidas y métricas se incluyen en Resultados/Ejemplos/.
+
+USO
+1. Abre Codigo/iniciar_programa.bat o ejecuta desde la carpeta del proyecto: py Codigo/app_fft.py
+2. Selecciona un ejemplo en el menú, o pulsa «Abrir imagen…» para usar una imagen propia.
+3. Ajusta σ (desenfoque supuesto) y K (regularización). El resultado se recalcula al mover los controles.
+4. Observa la imagen borrosa, su espectro y la salida completa ajustada al panel.
+5. En los ejemplos, compara el PSNR antes y después. En imágenes propias sin referencia, el programa permite inspección visual pero no calcula esa métrica.
+6. Pulsa «Guardar resultado» para exportar la imagen restaurada en PNG.
+
+PARÁMETROS
+σ modela cuánto desenfoque gaussiano se intenta compensar. Si es bajo, puede quedar desenfoque; si es alto, pueden aparecer halos. K debe ser positivo. Uno mayor estabiliza el filtro pero puede dejar suavidad; uno muy bajo puede acentuar componentes débiles y ruido.
+
+INSTALACIÓN
+Requiere Python 3, NumPy, Pillow y Tkinter.
+  py -m pip install -r Codigo/requirements.txt
+  py Codigo/app_fft.py
+
+ALGORITMO Y LÍMITES
+La imagen se procesa en escala de grises. Se refleja el borde para reducir franjas, se calcula la FFT 2D, se aplica F estimada = H*Y/(|H|²+K), se calcula la transformada inversa y se recortan los valores al intervalo de 8 bits. Para mantener fluidez, imágenes grandes pueden reducirse a un máximo de 1600 × 1600 píxeles. El filtro supone desenfoque gaussiano uniforme; no corrige automáticamente movimiento, desenfoque variable, compresión o ruido intenso. La salida es una estimación: conserva la imagen original y revisa el resultado.

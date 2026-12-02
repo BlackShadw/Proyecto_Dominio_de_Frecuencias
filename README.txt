@@ -1,3 +1,14 @@
+Equipo:
+
+Juan Pablos Salas Durón
+
+Angel Salvador Casillas Ontiveros
+
+Abel López Rosales
+
+Sebastián Aguilar Serna
+
+
 PROYECTO · RESTAURACIÓN DE IMÁGENES CON FFT
 
 Presentación corregida de 19 diapositivas: Presentacion/Restauracion_FFT_Ordenada.pptx.
